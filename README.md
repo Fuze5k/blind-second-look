@@ -14,7 +14,7 @@ Files of four small trials made on 25 December 2026. Can AI sessions that see ne
   trials used it. The repaired one is `corrected/lpbf_hardness.py`; one of the 86 tests fails on it, because that test demands the wrong value.
 - **What the writers knew:** names, arguments and units (`main-question/INTERFACE.md`) and which three parts to test. The faulty part was always one of them.
 - **Who did what:** Claude Opus 5.6 wrote the module and the mistakes and sorted the claims. The first test suite is AI-written too; which
-  model wrote it was not recorded. Claude Sonnet 5.6 was the blind writer in trials 3 and 4. No scientist has reviewed the mistakes or the verdicts. Four notes hold a wrong detail inside a true claim.
+  model wrote it was not recorded. Claude Sonnet 5.6 was the blind writer in trials 3 and 4. The verdicts here are the AI judge's; verdicts by people are the next step. Four notes hold a wrong detail inside a true claim.
 - **All data are synthetic.** Nothing here is a measurement.
 
 ## Run it
