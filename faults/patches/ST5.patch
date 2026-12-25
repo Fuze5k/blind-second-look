@@ -1,0 +1,11 @@
+--- a/src/lpbf_hardness.py
++++ b/src/lpbf_hardness.py
+@@ -239,7 +239,7 @@
+         held_out = np.isin(specimens, fold)
+         for i, penalty in enumerate(candidates):
+             model = Ridge(penalty).fit(x[~held_out], y[~held_out])
+-            errors[i] += np.sum((y[held_out] - model.predict(x[held_out])) ** 2)
++            errors[i] += np.sum((y[~held_out] - model.predict(x[~held_out])) ** 2)
+     return candidates[int(np.argmin(errors))]
+ 
+ 

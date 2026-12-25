@@ -1,0 +1,12 @@
+--- a/src/lpbf_hardness.py
++++ b/src/lpbf_hardness.py
+@@ -188,7 +188,8 @@
+ 
+ def specimen_means(values, specimens):
+     """Mean value of each specimen: (sorted specimen labels, means in the same order)."""
+-    labels, index = np.unique(np.asarray(specimens), return_inverse=True)
++    _, first, index = np.unique(np.asarray(specimens), return_index=True, return_inverse=True)
++    labels = np.asarray(specimens)[np.sort(first)]
+     return labels, np.bincount(index, weights=values) / np.bincount(index)
+ 
+ 

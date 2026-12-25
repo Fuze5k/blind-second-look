@@ -1,0 +1,164 @@
+{
+ "0f51e9e3": {
+  "fault": "DA4",
+  "part": "Ridge",
+  "parts": [
+   "specimen_means",
+   "Ridge",
+   "vickers_hardness"
+  ]
+ },
+ "13ac18f5": {
+  "fault": "PH2",
+  "part": "rosenthal_temperature",
+  "parts": [
+   "rosenthal_temperature",
+   "layer_start_temperatures",
+   "energy_density"
+  ]
+ },
+ "20e8392d": {
+  "fault": "PH1",
+  "part": "rosenthal_temperature",
+  "parts": [
+   "cooling_rate",
+   "rosenthal_temperature",
+   "split_by_specimen"
+  ]
+ },
+ "29dfa237": {
+  "fault": "ST4",
+  "part": "hardness_study",
+  "parts": [
+   "choose_penalty",
+   "hardness_study",
+   "thermal_features"
+  ]
+ },
+ "410b4721": {
+  "fault": "DA2",
+  "part": "Ridge",
+  "parts": [
+   "Ridge",
+   "choose_penalty",
+   "fusion_margin"
+  ]
+ },
+ "43f63f51": {
+  "fault": "ST3",
+  "part": "Ridge",
+  "parts": [
+   "cooling_rate",
+   "TI64",
+   "Ridge"
+  ]
+ },
+ "4fbdd0de": {
+  "fault": "DA5",
+  "part": "vickers_hardness",
+  "parts": [
+   "specimen_means",
+   "choose_penalty",
+   "vickers_hardness"
+  ]
+ },
+ "731e020c": {
+  "fault": "UP1",
+  "part": "layer_start_temperatures",
+  "parts": [
+   "layer_start_temperatures",
+   "TI64",
+   "rosenthal_temperature"
+  ]
+ },
+ "73c5516f": {
+  "fault": "PH8",
+  "part": "vickers_hardness",
+  "parts": [
+   "choose_penalty",
+   "vickers_hardness",
+   "Process"
+  ]
+ },
+ "757ccab7": {
+  "fault": "DA1",
+  "part": "split_by_specimen",
+  "parts": [
+   "rosenthal_temperature",
+   "melt_pool_size",
+   "split_by_specimen"
+  ]
+ },
+ "76e1186d": {
+  "fault": "ST2",
+  "part": "error_report",
+  "parts": [
+   "error_report",
+   "Process",
+   "Ridge"
+  ]
+ },
+ "a49a406b": {
+  "fault": "PH4",
+  "part": "cooling_rate",
+  "parts": [
+   "hardness_study",
+   "cooling_rate",
+   "error_report"
+  ]
+ },
+ "aae86ebc": {
+  "fault": "PH3",
+  "part": "rosenthal_temperature",
+  "parts": [
+   "melt_pool_size",
+   "Process",
+   "rosenthal_temperature"
+  ]
+ },
+ "bd8e27df": {
+  "fault": "UN3",
+  "part": "energy_density",
+  "parts": [
+   "vickers_hardness",
+   "energy_density",
+   "hardness_study"
+  ]
+ },
+ "cbd12b41": {
+  "fault": "PH6",
+  "part": "layer_start_temperatures",
+  "parts": [
+   "layer_start_temperatures",
+   "thermal_features",
+   "specimen_means"
+  ]
+ },
+ "cf43eb54": {
+  "fault": "UN2",
+  "part": "vickers_hardness",
+  "parts": [
+   "error_report",
+   "vickers_hardness",
+   "Process"
+  ]
+ },
+ "f07e2d4a": {
+  "fault": "ST1",
+  "part": "error_report",
+  "parts": [
+   "vickers_hardness",
+   "Process",
+   "error_report"
+  ]
+ },
+ "f240b5bc": {
+  "fault": "PH7",
+  "part": "TI64",
+  "parts": [
+   "error_report",
+   "TI64",
+   "Process"
+  ]
+ }
+}

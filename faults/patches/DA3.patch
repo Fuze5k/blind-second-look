@@ -1,0 +1,11 @@
+--- a/src/lpbf_hardness.py
++++ b/src/lpbf_hardness.py
+@@ -307,7 +307,7 @@
+     train, test = split_by_specimen(specimens, test_fraction, seed)
+     penalty = choose_penalty(x[train], y[train], specimens[train], seed=seed)
+     model = Ridge(penalty).fit(x[train], y[train])
+-    report = error_report(y[test], model.predict(x[test]), specimens[test])
++    report = error_report(y[train], model.predict(x[train]), specimens[train])
+     report["baseline_mae"] = float(np.mean(np.abs(y[test] - y[train].mean())))
+     return {
+         "report": report, "model": model, "penalty": penalty, "train": train, "test": test,

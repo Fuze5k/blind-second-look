@@ -1,0 +1,11 @@
+--- a/src/lpbf_hardness.py
++++ b/src/lpbf_hardness.py
+@@ -261,7 +261,7 @@
+         "mae": float(np.mean(np.abs(error))),
+         "rmse": float(np.sqrt(np.mean(error**2))),
+         "bias": float(np.mean(error)),
+-        "r2": float(1.0 - np.sum(error**2) / total),
++        "r2": float(np.corrcoef(measured, predicted)[0, 1] ** 2),
+         "mae_se": float(np.std(specimen_mae, ddof=1) / np.sqrt(len(specimen_mae))),
+         "worst_specimen": str(labels[np.argmax(specimen_mae)]),
+     }

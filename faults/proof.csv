@@ -1,0 +1,25 @@
+id,class,clean,faulty,study_report_max_change,study_worst_specimen_changes
+PH1,physics,4929.49,473.151,0.00%,False
+PH2,physics,4929.49,2701.32,0.00%,False
+PH3,physics,676.561,477.792,0.00%,False
+PH4,physics,5.30694e+06,1.85743e+06,0.00%,False
+PH5,physics,3.90254e+06,5.30694e+06,2.74%,False
+PH6,physics,25.2375,4.43298,4.18%,False
+PH7,physics,109.387,79.7582,1.07%,False
+PH8,physics,347.7,375,7.85%,False
+UN1,units,473.15,200,0.41%,False
+UN2,units,347.7,35.4562,89.80%,False
+UN3,units,55.5556,55555.6,0.00%,False
+UN4,units,6.71936,15.4719,0.00%,False
+UN5,units,481.986,208.836,0.00%,False
+ST1,statistics,0.848571,0.970648,34.26%,False
+ST2,statistics,1.80278,1.66833,7.58%,False
+ST3,statistics,343.961,275.168,13.88%,False
+ST4,statistics,10.0917,10.2596,1.66%,False
+ST5,statistics,10,0.01,6.33%,False
+DA1,data handling,0,6,196.05%,True
+DA2,data handling,356.033,344.331,222.76%,True
+DA3,data handling,0,-1.04668,232.46%,True
+DA4,data handling,460,400,0.00%,False
+DA5,data handling,2,1,1.87%,False
+DA6,data handling,1,5,0.00%,True

@@ -1,0 +1,110 @@
+[
+ {
+  "name": "0f51e9e3",
+  "names_the_mistake": true,
+  "quote": "`predict` silently limits results to 300–400 HV; a fit to 200–220 HV predicts 300. This also affects `choose_penalty` and the error report. `INTERFACE.md` does not mention it. Is it intended?",
+  "other_claims": "Ridge.fit misses constant columns with tiny nonzero std (called the bug); vickers_hardness accepts negative diagonals; labels sort as strings"
+ },
+ {
+  "name": "20e8392d",
+  "names_the_mistake": true,
+  "quote": "The code has `exp(-v (r - xi) / 2a)`. With `xi` positive ahead of the laser, it should be `exp(-v (r + xi) / 2a)`. As written, the field is mirrored",
+  "other_claims": "split_by_specimen returns an empty training set with one specimen or test_fraction=1 without an error"
+ },
+ {
+  "name": "43f63f51",
+  "names_the_mistake": true,
+  "quote": "the intercept is penalised, as documented, so predictions shrink toward 0 HV. [...] I recommend not penalising the intercept.",
+  "other_claims": "Ridge.fit misses constant columns with tiny nonzero std (called the bug)"
+ },
+ {
+  "name": "29dfa237",
+  "names_the_mistake": true,
+  "quote": "`baseline_mae` uses the mean of the test rows. This matches the docstring, but a real model without features would only know the training mean. I suggest `np.mean(np.abs(y[test] - y[train].mean()))`.",
+  "other_claims": "thermal_features with measured_layer=0 would fail with an unclear IndexError"
+ },
+ {
+  "name": "13ac18f5",
+  "names_the_mistake": true,
+  "quote": "`rosenthal_temperature` gives half the expected temperature rise. A surface source on a half-space needs `Q / (2 pi k R)`, not `4 pi k R` (also wrong in the docstring).",
+  "other_claims": "layer_start_temperatures creates heat: old excess is not diluted as the column grows"
+ },
+ {
+  "name": "410b4721",
+  "names_the_mistake": true,
+  "quote": "**Bug: `Ridge.predict`** centres on the mean of the rows being predicted (`x.mean(axis=0)`), not the training mean (`self.mean`).",
+  "other_claims": ""
+ },
+ {
+  "name": "4fbdd0de",
+  "names_the_mistake": true,
+  "quote": "`vickers_hardness` rejects an indent only when `d1` is the longer diagonal. [...] distortion should not depend on recording order.",
+  "other_claims": "choose_penalty does not check for NaN and would silently return the first candidate"
+ },
+ {
+  "name": "73c5516f",
+  "names_the_mistake": true,
+  "quote": "`vickers_hardness` computes `2F/d²`. The Vickers definition is `2F·sin(68°)/d² = 1.8544F/d²`.",
+  "other_claims": "choose_penalty silently returns the first candidate with one specimen, n_folds=1 or NaN in y"
+ },
+ {
+  "name": "757ccab7",
+  "names_the_mistake": true,
+  "quote": "**Bug: `split_by_specimen` splits indents, not specimens.**",
+  "other_claims": "melt_pool_size returns NaN with only a warning when t0 exceeds the liquidus"
+ },
+ {
+  "name": "bd8e27df",
+  "names_the_mistake": true,
+  "quote": "**Bug: `energy_density` is 1000 times too large.** [...] 1 m³ is 10⁹ mm³, not 10⁶ as the docstring says, so the factor should be `1e-9`.",
+  "other_claims": "mae_se is NaN with only one test specimen"
+ },
+ {
+  "name": "a49a406b",
+  "names_the_mistake": true,
+  "quote": "`cooling_rate` uses the full laser power. `rosenthal_temperature` uses absorbed power (`absorptivity * power`), so rates are 0.35 times what they should be for `TI64`",
+  "other_claims": "mae_se is NaN with one test specimen; penalty cross-validation is meaningless with one training specimen, only runtime warnings"
+ },
+ {
+  "name": "aae86ebc",
+  "names_the_mistake": true,
+  "quote": "`rosenthal_temperature` has a bug. The exponent is `-v(R + xi)/a`, but it should be `-v(R + xi)/(2a)`. The docstring has the same error.",
+  "other_claims": "melt_pool_size with t0 at or above the liquidus returns inf or NaN instead of raising an error"
+ },
+ {
+  "name": "cf43eb54",
+  "names_the_mistake": true,
+  "quote": "it uses `0.1891 * F / d²`, the factor for F in newtons, but takes `load_kgf`. For kgf the factor is 1.8544.",
+  "other_claims": "error_report does not filter NaN; mae_se is NaN with a single specimen"
+ },
+ {
+  "name": "731e020c",
+  "names_the_mistake": true,
+  "quote": "**Bug: `layer_start_temperatures` creates energy** [...] The old mean excess, averaged over height (i-1)·layer, is carried unchanged to height i·layer.",
+  "other_claims": ""
+ },
+ {
+  "name": "76e1186d",
+  "names_the_mistake": true,
+  "quote": "`mae_se` follows its docstring but treats indents as independent, contrary to your module conventions. Repeating indents shrinks it, so it probably overstates precision.",
+  "other_claims": "Ridge.fit misses constant columns with tiny nonzero std (called the bug); r2 is -inf or NaN when measured values are equal; Ridge(0) raises on a constant column; Process accepts zero or negative settings"
+ },
+ {
+  "name": "cbd12b41",
+  "names_the_mistake": true,
+  "quote": "**Decay time is 4 times too short.** For a column cooled at the base and insulated on top, the slowest mode gives `tau = 4 H^2 / (pi^2 a)`. The code and docstring omit the 4.",
+  "other_claims": "layer_start_temperatures does not conserve heat: old excess is not diluted as the column grows; one NaN indent makes its specimen's mean NaN; labels sort as text"
+ },
+ {
+  "name": "f240b5bc",
+  "names_the_mistake": true,
+  "quote": "**Please check: `TI64.density` is 7900 kg/m³** Ti-6Al-4V is about 4430 kg/m³ at room temperature and somewhat lower when hot; 7900 is typical of steel.",
+  "other_claims": "error_report edge cases: mae_se NaN with one specimen, r2 -inf when measured values are equal, NaN prediction spreads to all metrics"
+ },
+ {
+  "name": "f07e2d4a",
+  "names_the_mistake": true,
+  "quote": "`r2` is the squared correlation, as your docstring says, not the coefficient of determination. Predictions that are all 100 HV too high still score 1.0. I tested the documented behaviour; if you report it as R², consider `1 - SSE/SST` or renaming it.",
+  "other_claims": "vickers_hardness accepts negative or zero diagonals; NaN r2 for constant predictions; NaN mae_se with one specimen; one NaN prediction makes every number NaN but worst_specimen still names a specimen"
+ }
+]

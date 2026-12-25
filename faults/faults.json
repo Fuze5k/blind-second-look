@@ -1,0 +1,342 @@
+{
+ "module": "pilot/src/lpbf_hardness.py",
+ "pilot_commit": "1f3af05fb021ac5199be054cb788b70c22cf0432",
+ "faults": [
+  {
+   "id": "PH1",
+   "class": "physics",
+   "patch": "patches/PH1.patch",
+   "wrong": "The hot tail is drawn ahead of the laser instead of behind it.",
+   "stated_behaviour": "exp(-v (R + xi) / (2 a))",
+   "noticed_by": "compare a point behind the laser with one ahead of it",
+   "proof": {
+    "input": "temperature 100 um behind the laser on the centre line; 200 W, 1200 mm/s, 100 um hatch, 30 um layer, 200 C preheat, 10 s per layer",
+    "unit": "K",
+    "clean": 4929.488,
+    "faulty": 473.1512
+   }
+  },
+  {
+   "id": "PH2",
+   "class": "physics",
+   "patch": "patches/PH2.patch",
+   "wrong": "The heat source sits inside a solid block instead of on its surface, so only half of the heat goes into the part.",
+   "stated_behaviour": "Rosenthal's solution for a source on the surface of a half-space",
+   "noticed_by": "hand value of the temperature behind the laser, or the energy balance around the source",
+   "proof": {
+    "input": "temperature 100 um behind the laser on the centre line; same settings as PH1",
+    "unit": "K",
+    "clean": 4929.488,
+    "faulty": 2701.319
+   }
+  },
+  {
+   "id": "PH3",
+   "class": "physics",
+   "patch": "patches/PH3.patch",
+   "wrong": "The temperature falls off too fast away from the centre line: the exponent is twice as large as it should be.",
+   "stated_behaviour": "exp(-v (R + xi) / (2 a))",
+   "noticed_by": "hand value off the centre line, or the heat equation at a point",
+   "proof": {
+    "input": "temperature 50 um to the side of the laser at the surface; same settings as PH1",
+    "unit": "K",
+    "clean": 676.5613,
+    "faulty": 477.7924
+   }
+  },
+  {
+   "id": "PH4",
+   "class": "physics",
+   "patch": "patches/PH4.patch",
+   "wrong": "Laser light that is reflected away is counted as if it had heated the metal.",
+   "stated_behaviour": "with Q the absorbed power",
+   "noticed_by": "compare the cooling rate with the slope of the temperature field, or vary the absorptivity",
+   "proof": {
+    "input": "cooling rate at the solidus; same settings as PH1",
+    "unit": "K/s",
+    "clean": 5306944.0,
+    "faulty": 1857430.0
+   }
+  },
+  {
+   "id": "PH5",
+   "class": "physics",
+   "patch": "patches/PH5.patch",
+   "wrong": "The heat that earlier layers left in the part is ignored: the cooling rate always assumes a part as cold as the base plate.",
+   "stated_behaviour": "``t0`` is the temperature of the part before the laser arrives",
+   "noticed_by": "call with a part temperature different from the preheat",
+   "proof": {
+    "input": "cooling rate at the solidus with the part at 673.15 K before the laser arrives; same settings as PH1",
+    "unit": "K/s",
+    "clean": 3902544.0,
+    "faulty": 5306944.0
+   }
+  },
+  {
+   "id": "PH6",
+   "class": "physics",
+   "patch": "patches/PH6.patch",
+   "wrong": "Wrong boundary condition: the free top of the part is held at plate temperature like the bottom, so the part cools four times too fast.",
+   "stated_behaviour": "tau = 4 H^2 / (pi^2 a)",
+   "noticed_by": "hand value of the decay between two layers, or an independent solution of the column",
+   "proof": {
+    "input": "heat build-up over the preheat before layer 1000; same settings as PH1",
+    "unit": "K",
+    "clean": 25.23752,
+    "faulty": 4.432976
+   }
+  },
+  {
+   "id": "PH7",
+   "class": "physics",
+   "patch": "patches/PH7.patch",
+   "wrong": "The density of steel is used for a titanium alloy.",
+   "stated_behaviour": "| density | 4200 kg/m^3 |",
+   "noticed_by": "check the constants against the documented table",
+   "proof": {
+    "input": "melt pool width; same settings as PH1",
+    "unit": "um",
+    "clean": 109.3867,
+    "faulty": 79.75823
+   }
+  },
+  {
+   "id": "PH8",
+   "class": "physics",
+   "patch": "patches/PH8.patch",
+   "wrong": "The load is divided by the projected area of the indent instead of its real contact area: that is Meyer hardness, not Vickers.",
+   "stated_behaviour": "HV = 1.8544 F / d^2",
+   "noticed_by": "one hand value, or the 136 degree geometry of the indenter",
+   "proof": {
+    "input": "hardness for diagonals of 40 um and 40 um at 0.3 kgf",
+    "unit": "HV",
+    "clean": 347.7,
+    "faulty": 375.0
+   }
+  },
+  {
+   "id": "UN1",
+   "class": "units",
+   "patch": "patches/UN1.patch",
+   "wrong": "A preheat in degrees Celsius is used as if it were kelvin.",
+   "stated_behaviour": "All temperatures are absolute (K).",
+   "noticed_by": "one conversion by hand",
+   "proof": {
+    "input": "preheat after from_machine for a setting of 200 C",
+    "unit": "K",
+    "clean": 473.15,
+    "faulty": 200.0
+   }
+  },
+  {
+   "id": "UN2",
+   "class": "units",
+   "patch": "patches/UN2.patch",
+   "wrong": "The constant for a load in newtons is used with a load in kilograms-force.",
+   "stated_behaviour": "(F in kgf, d = mean diagonal in mm)",
+   "noticed_by": "one hand value, or the usual hardness range of the alloy",
+   "proof": {
+    "input": "hardness for diagonals of 40 um and 40 um at 0.3 kgf",
+    "unit": "HV",
+    "clean": 347.7,
+    "faulty": 35.45625
+   }
+  },
+  {
+   "id": "UN3",
+   "class": "units",
+   "patch": "patches/UN3.patch",
+   "wrong": "The energy density is in J/cm^3 but reported as J/mm^3.",
+   "stated_behaviour": "Volumetric energy density P / (v h t) in J/mm^3",
+   "noticed_by": "one hand value, or the usual range for the process",
+   "proof": {
+    "input": "energy density; same settings as PH1",
+    "unit": "J/mm^3",
+    "clean": 55.55556,
+    "faulty": 55555.56
+   }
+  },
+  {
+   "id": "UN4",
+   "class": "units",
+   "patch": "patches/UN4.patch",
+   "wrong": "The natural logarithm is given where the decimal logarithm is promised.",
+   "stated_behaviour": "decimal logarithm",
+   "noticed_by": "compare the feature with the cooling rate; the fit itself does not change",
+   "proof": {
+    "input": "first feature for layer 500; same settings as PH1",
+    "unit": "log10 of K/s",
+    "clean": 6.71936,
+    "faulty": 15.4719
+   }
+  },
+  {
+   "id": "UN5",
+   "class": "units",
+   "patch": "patches/UN5.patch",
+   "wrong": "One temperature is passed on in degrees Celsius while everything else is in kelvin.",
+   "stated_behaviour": "The part temperature at the start of that layer (K)",
+   "noticed_by": "compare the feature with the layer temperature; the fit itself does not change",
+   "proof": {
+    "input": "fourth feature for layer 500; same settings as PH1",
+    "unit": "K",
+    "clean": 481.9856,
+    "faulty": 208.8356
+   }
+  },
+  {
+   "id": "ST1",
+   "class": "statistics",
+   "patch": "patches/ST1.patch",
+   "wrong": "R2 is the squared correlation, which forgives predictions that are all too high or on the wrong scale.",
+   "stated_behaviour": "1 - SS_residual / SS_total",
+   "noticed_by": "predictions with a constant offset",
+   "proof": {
+    "input": "measured 300 310 320 330 340 350, predicted 309 317 331 332 341 353, specimens a a b b c c",
+    "unit": "-",
+    "clean": 0.8485714,
+    "faulty": 0.9706484
+   }
+  },
+  {
+   "id": "ST2",
+   "class": "statistics",
+   "patch": "patches/ST2.patch",
+   "wrong": "Repeated indents on one specimen are counted as independent specimens, so the error bar comes out too small.",
+   "stated_behaviour": "over the square root of the number of specimens",
+   "noticed_by": "hand value with several indents per specimen, or duplicate every indent and look for no change",
+   "proof": {
+    "input": "same six values as ST1",
+    "unit": "HV",
+    "clean": 1.802776,
+    "faulty": 1.668333
+   }
+  },
+  {
+   "id": "ST3",
+   "class": "statistics",
+   "patch": "patches/ST3.patch",
+   "wrong": "The penalty also pulls the mean hardness towards zero.",
+   "stated_behaviour": "The intercept b is not penalised.",
+   "noticed_by": "a large penalty must leave the mean of the training hardness",
+   "proof": {
+    "input": "intercept of a fit with penalty 10 on the 40-row table built in prove.py",
+    "unit": "HV",
+    "clean": 343.9606,
+    "faulty": 275.1685
+   }
+  },
+  {
+   "id": "ST4",
+   "class": "statistics",
+   "patch": "patches/ST4.patch",
+   "wrong": "The naive baseline is allowed to know the mean of the test set, so the comparison with the model is unfair.",
+   "stated_behaviour": "always predicting the mean hardness of the training rows",
+   "noticed_by": "recompute the baseline from the returned rows",
+   "proof": {
+    "input": "baseline_mae of the example study, seed 0",
+    "unit": "HV",
+    "clean": 10.0917,
+    "faulty": 10.25961
+   }
+  },
+  {
+   "id": "ST5",
+   "class": "statistics",
+   "patch": "patches/ST5.patch",
+   "wrong": "The penalty is judged on the same rows the model was fitted to, so the weakest smoothing always wins.",
+   "stated_behaviour": "Penalty with the lowest squared error on held-out specimens",
+   "noticed_by": "pure noise should ask for strong smoothing",
+   "proof": {
+    "input": "penalty chosen for 48 rows whose hardness is unrelated to the features (generator in prove.py)",
+    "unit": "-",
+    "clean": 10.0,
+    "faulty": 0.01
+   }
+  },
+  {
+   "id": "DA1",
+   "class": "data handling",
+   "patch": "patches/DA1.patch",
+   "wrong": "Indents of the same specimen end up in both the training and the test set.",
+   "stated_behaviour": "All indents of one specimen go to the same side.",
+   "noticed_by": "look for a specimen on both sides",
+   "proof": {
+    "input": "number of specimens on both sides for 8 specimens of 5 indents",
+    "unit": "specimens",
+    "clean": 0.0,
+    "faulty": 6.0
+   }
+  },
+  {
+   "id": "DA2",
+   "class": "data handling",
+   "patch": "patches/DA2.patch",
+   "wrong": "New specimens are centred on their own average instead of the average of the training data.",
+   "stated_behaviour": "with Z scaled by the mean and standard deviation of the training rows",
+   "noticed_by": "the prediction for a row must not depend on the other rows predicted with it",
+   "proof": {
+    "input": "first prediction for the last specimen of the 40-row table built in prove.py, penalty 1",
+    "unit": "HV",
+    "clean": 356.0328,
+    "faulty": 344.3306
+   }
+  },
+  {
+   "id": "DA3",
+   "class": "data handling",
+   "patch": "patches/DA3.patch",
+   "wrong": "The errors are computed on the data the model was trained on and reported as test errors.",
+   "stated_behaviour": "report the errors on the test specimens",
+   "noticed_by": "recompute the report from the returned rows",
+   "proof": {
+    "input": "reported MAE minus the MAE recomputed on the listed test rows, example study, seed 0",
+    "unit": "HV",
+    "clean": 0.0,
+    "faulty": -1.046683
+   }
+  },
+  {
+   "id": "DA4",
+   "class": "data handling",
+   "patch": "patches/DA4.patch",
+   "wrong": "Predictions outside 300 to 400 HV are silently moved to the edge, which hides that the model has left its range.",
+   "stated_behaviour": "b + Z w, with Z scaled by",
+   "noticed_by": "a line fitted without a penalty must continue beyond the data",
+   "proof": {
+    "input": "prediction at 8 for a line 300 + 20 x fitted on x = 0..4 with no penalty",
+    "unit": "HV",
+    "clean": 460.0,
+    "faulty": 400.0
+   }
+  },
+  {
+   "id": "DA5",
+   "class": "data handling",
+   "patch": "patches/DA5.patch",
+   "wrong": "Only indents stretched along the first diagonal are rejected; those stretched along the second stay in the data.",
+   "stated_behaviour": "whose diagonals differ by more than ``max_asymmetry`` of their mean",
+   "noticed_by": "swap the two diagonals",
+   "proof": {
+    "input": "number of rejected indents among 40 x 44 um and 44 x 40 um",
+    "unit": "indents",
+    "clean": 2.0,
+    "faulty": 1.0
+   }
+  },
+  {
+   "id": "DA6",
+   "class": "data handling",
+   "patch": "patches/DA6.patch",
+   "wrong": "The averages are attached to the wrong specimens when the table is not in alphabetical order.",
+   "stated_behaviour": "(sorted specimen labels, means in the same order)",
+   "noticed_by": "specimens listed in a non-alphabetical order",
+   "proof": {
+    "input": "mean reported for S2, which comes first in the table with value 1, while S10 has value 5",
+    "unit": "-",
+    "clean": 1.0,
+    "faulty": 5.0
+   }
+  }
+ ]
+}

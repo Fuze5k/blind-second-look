@@ -1,0 +1,19 @@
+[project]
+name = "lpbf-hardness"
+version = "0.1.0"
+description = "Thermal features and a microhardness model for laser powder bed fusion, with synthetic data"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.14,<3.15"
+dependencies = ["numpy>=2.3"]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

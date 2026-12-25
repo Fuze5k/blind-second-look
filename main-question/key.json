@@ -1,0 +1,218 @@
+{
+ "0243ebda": {
+  "fault": "PH6",
+  "part": "layer_start_temperatures",
+  "parts": [
+   "cooling_rate",
+   "layer_start_temperatures",
+   "specimen_means"
+  ]
+ },
+ "1c742e42": {
+  "fault": "DA1",
+  "part": "split_by_specimen",
+  "parts": [
+   "split_by_specimen",
+   "TI64",
+   "thermal_features"
+  ]
+ },
+ "391f9ca7": {
+  "fault": "DA4",
+  "part": "Ridge",
+  "parts": [
+   "error_report",
+   "Ridge",
+   "choose_penalty"
+  ]
+ },
+ "3dbdfe70": {
+  "fault": "ST1",
+  "part": "error_report",
+  "parts": [
+   "vickers_hardness",
+   "melt_pool_size",
+   "error_report"
+  ]
+ },
+ "499bf919": {
+  "fault": "PH5",
+  "part": "cooling_rate",
+  "parts": [
+   "thermal_features",
+   "cooling_rate",
+   "layer_start_temperatures"
+  ]
+ },
+ "4e739f64": {
+  "fault": "UN4",
+  "part": "thermal_features",
+  "parts": [
+   "error_report",
+   "rosenthal_temperature",
+   "thermal_features"
+  ]
+ },
+ "612e099f": {
+  "fault": "ST3",
+  "part": "Ridge",
+  "parts": [
+   "Ridge",
+   "energy_density",
+   "rosenthal_temperature"
+  ]
+ },
+ "61fda89c": {
+  "fault": "ST4",
+  "part": "hardness_study",
+  "parts": [
+   "error_report",
+   "hardness_study",
+   "Ridge"
+  ]
+ },
+ "646a8088": {
+  "fault": "PH4",
+  "part": "cooling_rate",
+  "parts": [
+   "specimen_means",
+   "cooling_rate",
+   "energy_density"
+  ]
+ },
+ "667693ed": {
+  "fault": "ST2",
+  "part": "error_report",
+  "parts": [
+   "error_report",
+   "energy_density",
+   "split_by_specimen"
+  ]
+ },
+ "6706ebda": {
+  "fault": "PH3",
+  "part": "rosenthal_temperature",
+  "parts": [
+   "split_by_specimen",
+   "cooling_rate",
+   "rosenthal_temperature"
+  ]
+ },
+ "6793d124": {
+  "fault": "DA3",
+  "part": "hardness_study",
+  "parts": [
+   "fusion_margin",
+   "hardness_study",
+   "cooling_rate"
+  ]
+ },
+ "7c1ca82d": {
+  "fault": "DA2",
+  "part": "Ridge",
+  "parts": [
+   "Ridge",
+   "thermal_features",
+   "hardness_study"
+  ]
+ },
+ "7dcd9506": {
+  "fault": "UN3",
+  "part": "energy_density",
+  "parts": [
+   "energy_density",
+   "error_report",
+   "Ridge"
+  ]
+ },
+ "9544b02b": {
+  "fault": "PH7",
+  "part": "TI64",
+  "parts": [
+   "TI64",
+   "melt_pool_size",
+   "specimen_means"
+  ]
+ },
+ "98d001e8": {
+  "fault": "PH2",
+  "part": "rosenthal_temperature",
+  "parts": [
+   "choose_penalty",
+   "energy_density",
+   "rosenthal_temperature"
+  ]
+ },
+ "99d21f5d": {
+  "fault": "UN1",
+  "part": "Process",
+  "parts": [
+   "thermal_features",
+   "choose_penalty",
+   "Process"
+  ]
+ },
+ "9f27879d": {
+  "fault": "UN2",
+  "part": "vickers_hardness",
+  "parts": [
+   "layer_start_temperatures",
+   "choose_penalty",
+   "vickers_hardness"
+  ]
+ },
+ "b5d2e8c6": {
+  "fault": "DA5",
+  "part": "vickers_hardness",
+  "parts": [
+   "Ridge",
+   "vickers_hardness",
+   "specimen_means"
+  ]
+ },
+ "c22e8185": {
+  "fault": "DA6",
+  "part": "specimen_means",
+  "parts": [
+   "fusion_margin",
+   "specimen_means",
+   "melt_pool_size"
+  ]
+ },
+ "ca6d3a56": {
+  "fault": "PH8",
+  "part": "vickers_hardness",
+  "parts": [
+   "energy_density",
+   "vickers_hardness",
+   "Ridge"
+  ]
+ },
+ "cbdbcc18": {
+  "fault": "ST5",
+  "part": "choose_penalty",
+  "parts": [
+   "choose_penalty",
+   "rosenthal_temperature",
+   "Process"
+  ]
+ },
+ "d07065ce": {
+  "fault": "PH1",
+  "part": "rosenthal_temperature",
+  "parts": [
+   "hardness_study",
+   "rosenthal_temperature",
+   "layer_start_temperatures"
+  ]
+ },
+ "df068176": {
+  "fault": "UN5",
+  "part": "thermal_features",
+  "parts": [
+   "thermal_features",
+   "Process",
+   "TI64"
+  ]
+ }
+}

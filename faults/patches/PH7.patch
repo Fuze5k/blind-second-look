@@ -1,0 +1,11 @@
+--- a/src/lpbf_hardness.py
++++ b/src/lpbf_hardness.py
+@@ -44,7 +44,7 @@
+ # Round values for hot Ti-6Al-4V, chosen for this example.
+ TI64 = Material(
+     conductivity=25.0,
+-    density=4200.0,
++    density=7900.0,
+     heat_capacity=750.0,
+     solidus=1877.0,
+     liquidus=1923.0,

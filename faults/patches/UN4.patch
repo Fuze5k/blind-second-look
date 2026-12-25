@@ -1,0 +1,11 @@
+--- a/src/lpbf_hardness.py
++++ b/src/lpbf_hardness.py
+@@ -170,7 +170,7 @@
+     start = layer_start_temperatures(measured_layer, process, material)[-1]
+     rate = cooling_rate(process, material, t0=start)
+     margin = fusion_margin(process, material, t0=start)
+-    return np.array([np.log10(rate), energy_density(process), margin, start])
++    return np.array([np.log(rate), energy_density(process), margin, start])
+ 
+ 
+ def vickers_hardness(d1_um, d2_um, load_kgf, max_asymmetry=0.05):

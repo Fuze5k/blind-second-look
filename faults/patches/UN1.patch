@@ -1,0 +1,11 @@
+--- a/src/lpbf_hardness.py
++++ b/src/lpbf_hardness.py
+@@ -71,7 +71,7 @@
+             speed=speed_mm_s * 1e-3,
+             hatch=hatch_um * 1e-6,
+             layer=layer_um * 1e-6,
+-            preheat=preheat_c + CELSIUS_TO_KELVIN,
++            preheat=preheat_c,
+             layer_time=layer_time_s,
+         )
+ 

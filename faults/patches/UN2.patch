@@ -1,0 +1,11 @@
+--- a/src/lpbf_hardness.py
++++ b/src/lpbf_hardness.py
+@@ -181,7 +181,7 @@
+     """
+     d1_um, d2_um = np.asarray(d1_um, dtype=float), np.asarray(d2_um, dtype=float)
+     mean_um = (d1_um + d2_um) / 2.0
+-    hardness = 1.8544 * load_kgf / (mean_um * 1e-3) ** 2
++    hardness = 0.1891 * load_kgf / (mean_um * 1e-3) ** 2
+     asymmetry = np.abs(d1_um - d2_um) / mean_um
+     return np.where(asymmetry > max_asymmetry, np.nan, hardness)
+ 

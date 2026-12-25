@@ -1,0 +1,11 @@
+--- a/src/lpbf_hardness.py
++++ b/src/lpbf_hardness.py
+@@ -228,7 +228,7 @@
+     def predict(self, x):
+         """b + Z w, with Z scaled by the mean and standard deviation of the training rows."""
+         z = (x - self.mean) / self.scale
+-        return self.intercept + z @ self.weights
++        return np.clip(self.intercept + z @ self.weights, 300.0, 400.0)
+ 
+ 
+ def choose_penalty(x, y, specimens, candidates=(0.01, 0.1, 1.0, 10.0, 100.0), n_folds=5, seed=0):

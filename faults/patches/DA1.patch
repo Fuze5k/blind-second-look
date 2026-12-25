@@ -1,0 +1,14 @@
+--- a/src/lpbf_hardness.py
++++ b/src/lpbf_hardness.py
+@@ -198,9 +198,9 @@
+     ``test_fraction`` is the share of specimens, at least one, in the test set.
+     """
+     specimens = np.asarray(specimens)
+-    labels = np.random.default_rng(seed).permutation(np.unique(specimens))
++    labels = np.random.default_rng(seed).permutation(len(specimens))
+     n_test = max(1, round(test_fraction * len(labels)))
+-    is_test = np.isin(specimens, labels[:n_test])
++    is_test = np.isin(np.arange(len(specimens)), labels[:n_test])
+     return np.flatnonzero(~is_test), np.flatnonzero(is_test)
+ 
+ 

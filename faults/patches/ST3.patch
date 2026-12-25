@@ -1,0 +1,11 @@
+--- a/src/lpbf_hardness.py
++++ b/src/lpbf_hardness.py
+@@ -220,7 +220,7 @@
+         spread = x.std(axis=0)
+         self.scale = np.where(spread > 0, spread, 1.0)
+         z = (x - self.mean) / self.scale
+-        self.intercept = y.mean()
++        self.intercept = y.sum() / (len(y) + self.penalty)
+         gram = z.T @ z + self.penalty * np.eye(x.shape[1])
+         self.weights = np.linalg.solve(gram, z.T @ (y - self.intercept))
+         return self

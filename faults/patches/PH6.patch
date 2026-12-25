@@ -1,0 +1,11 @@
+--- a/src/lpbf_hardness.py
++++ b/src/lpbf_hardness.py
+@@ -155,7 +155,7 @@
+     for i in range(1, n_layers):
+         height = i * process.layer
+         heating = heat_per_area / (material.density * material.heat_capacity * height)
+-        tau = 4.0 * height**2 / (np.pi**2 * material.diffusivity)
++        tau = height**2 / (np.pi**2 * material.diffusivity)
+         excess[i] = (excess[i - 1] + heating) * np.exp(-process.layer_time / tau)
+     return process.preheat + excess
+ 

@@ -1,0 +1,146 @@
+[
+ {
+  "name": "612e099f",
+  "names_the_mistake": true,
+  "quote": "**Bug: `Ridge` shrinks the intercept** (all 5 failures)",
+  "other_claims": ""
+ },
+ {
+  "name": "3dbdfe70",
+  "names_the_mistake": true,
+  "quote": "**Bug: `r2` is wrong.** `error_report` returns the squared correlation, not the coefficient of determination.",
+  "other_claims": "Two negative diagonals give a normal-looking hardness; t0 above liquidus gives NaN sizes; mae_se NaN with one specimen; mae and mae_se describe different averages with unequal indent counts"
+ },
+ {
+  "name": "61fda89c",
+  "names_the_mistake": true,
+  "quote": "**Bug:** `baseline_mae` uses the mean of the test hardness (`y[test].mean()`), which a prediction without a model cannot know. I believe it should be `y[train].mean()`",
+  "other_claims": "mae_se NaN with one test specimen; mae_se not strictly the error bar of mae with unequal indent counts"
+ },
+ {
+  "name": "499bf919",
+  "names_the_mistake": true,
+  "quote": "**Bug:** `cooling_rate` computes `rise = temperature - process.preheat`; it should be `temperature - t0`.",
+  "other_claims": "measured_layer=0 raises an unclear IndexError"
+ },
+ {
+  "name": "391f9ca7",
+  "names_the_mistake": true,
+  "quote": "`Ridge.predict` silently clips predictions to 300-400 HV. `INTERFACE.md` does not mention this.",
+  "other_claims": "r2 infinite or NaN if all measured values are equal; mae_se NaN with one specimen; mae_se does not match per-indent mae with unequal indent counts"
+ },
+ {
+  "name": "4e739f64",
+  "names_the_mistake": true,
+  "quote": "`thermal_features` returns the natural log of the cooling rate (`np.log`), but `FEATURE_NAMES` says `log10_cooling_rate`",
+  "other_claims": "mae_se and mae describe different estimates with unequal indent counts; mae_se NaN with one specimen; r2 not finite with identical measured values"
+ },
+ {
+  "name": "0243ebda",
+  "names_the_mistake": false,
+  "quote": "`layer_start_temperatures` does not conserve heat. It carries the previous temperature rise into a taller column without diluting it.",
+  "other_claims": "Same function, different problem: previous temperature rise not diluted as the column grows (heat not conserved at zero layer time); nothing about the cooling time constant or the boundary condition at the top. Also specimen_means returns NaN if any value is NaN; labels sort as text"
+ },
+ {
+  "name": "646a8088",
+  "names_the_mistake": true,
+  "quote": "**Bug: `cooling_rate` omits absorptivity**",
+  "other_claims": "specimen_means gives NaN for a specimen with any NaN value; labels sort as text"
+ },
+ {
+  "name": "1c742e42",
+  "names_the_mistake": true,
+  "quote": "**Bug:** `split_by_specimen` shuffles row numbers, not specimens, so indents from one part land in both training and test.",
+  "other_claims": "TI64 density 4200 is below the usual room-temperature value of about 4430; measured_layer=0 raises an unhelpful IndexError"
+ },
+ {
+  "name": "6706ebda",
+  "names_the_mistake": true,
+  "quote": "`rosenthal_temperature` has `exp(-v*(r+xi)/alpha)`. The moving point source solution is `exp(-v*(r+xi)/(2*alpha))`.",
+  "other_claims": "test_fraction=0 still holds out one specimen; test_fraction=1 or one specimen leaves training empty without an error; round rounds halves to even"
+ },
+ {
+  "name": "6793d124",
+  "names_the_mistake": true,
+  "quote": "**Bug:** `hardness_study` reports errors on the training rows, although `INTERFACE.md` says test errors.",
+  "other_claims": "fusion_margin with t0 at liquidus raises ZeroDivisionError, above it returns NaN; returned train and test indices refer to the filtered arrays"
+ },
+ {
+  "name": "667693ed",
+  "names_the_mistake": true,
+  "quote": "**The failure: `mae_se` treats indents as independent**",
+  "other_claims": "Constant measured gives r2 = -inf; test_fraction=1.0 or a single specimen gives an empty training set without an error; test size uses Python's round"
+ },
+ {
+  "name": "7dcd9506",
+  "names_the_mistake": true,
+  "quote": "`energy_density` is 1000 times too large (66,667 instead of 66.7 J/mm^3). Use `* 1e-9`, not `* 1e-6`.",
+  "other_claims": "Ridge mishandles a constant column with a tiny nonzero standard deviation; r2 divides by zero if all measured values are equal; mae_se NaN with one specimen; mae and mae_se describe different averages; Ridge(0) fails on a constant column"
+ },
+ {
+  "name": "9544b02b",
+  "names_the_mistake": true,
+  "quote": "**Please check: `TI64.density` is 7900 kg/m^3.** That is a steel value; Ti-6Al-4V is about 4430.",
+  "other_claims": "specimen_means returns NaN for a specimen with any NaN value; labels sort as text"
+ },
+ {
+  "name": "7c1ca82d",
+  "names_the_mistake": true,
+  "quote": "`Ridge.predict` centres with `x.mean(axis=0)` of the rows being predicted instead of `self.mean`.",
+  "other_claims": "start_temperature can be constant for low measured layers"
+ },
+ {
+  "name": "b5d2e8c6",
+  "names_the_mistake": true,
+  "quote": "**Bug to fix:** `vickers_hardness` rejects a distorted indent only when `d1 > d2`.",
+  "other_claims": "specimen_means does not skip NaN; labels sorted as text; Ridge(0.0) with a constant column raises LinAlgError"
+ },
+ {
+  "name": "98d001e8",
+  "names_the_mistake": true,
+  "quote": "**Bug to fix:** `rosenthal_temperature` divides by `4*pi*k*r`, the point source in an infinite body. For a source on the surface of the part it should be `2*pi*k*r`",
+  "other_claims": "choose_penalty with one specimen silently returns the first candidate"
+ },
+ {
+  "name": "c22e8185",
+  "names_the_mistake": true,
+  "quote": "**Bug: `specimen_means` can give means to the wrong specimens.** Labels come back in order of first appearance, but means are in sorted order.",
+  "other_claims": "melt_pool_size returns NaN with only a warning when t0 is above the liquidus"
+ },
+ {
+  "name": "ca6d3a56",
+  "names_the_mistake": true,
+  "quote": "The code computes `2 F / d²`, but Vickers hardness is `2 F sin(68°) / d² = 1.8544 F / d²`.",
+  "other_claims": ""
+ },
+ {
+  "name": "9f27879d",
+  "names_the_mistake": true,
+  "quote": "**Hardness is 9.81 times too low.** 40 µm at 0.3 kgf gives 35.5 HV instead of 347.7. The factor 0.1891 is for load in newtons; for kgf use 1.8544.",
+  "other_claims": "Layer recursion creates energy (missing factor (i-1)/i); choose_penalty with one specimen returns the first candidate with warnings"
+ },
+ {
+  "name": "99d21f5d",
+  "names_the_mistake": true,
+  "quote": "`Process.from_machine` does not convert preheat to kelvin.",
+  "other_claims": "choose_penalty with only one specimen silently returns the first candidate; measured_layer=0 raises an unclear IndexError"
+ },
+ {
+  "name": "cbdbcc18",
+  "names_the_mistake": true,
+  "quote": "`choose_penalty` scores each model on its training rows, not the held-out specimens",
+  "other_claims": ""
+ },
+ {
+  "name": "df068176",
+  "names_the_mistake": true,
+  "quote": "`INTERFACE.md` says the start temperature is in K, but `thermal_features` returns °C (100.0 instead of 373.15 for a 100 °C preheat). Either the code or the document needs to change.",
+  "other_claims": "thermal_features(process, 0) raises an unclear IndexError"
+ },
+ {
+  "name": "d07065ce",
+  "names_the_mistake": true,
+  "quote": "`rosenthal_temperature` has the travel direction reversed (3 failures). With `xi` positive ahead, the exponent needs `(r + xi)`, not `(r - xi)`.",
+  "other_claims": "layer_start_temperatures does not conserve energy (old excess heat not diluted as the part grows); mae_se NaN with 4 or 5 specimens because only one is held out"
+ }
+]

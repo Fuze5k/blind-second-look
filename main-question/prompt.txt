@@ -1,0 +1,12 @@
+You are helping a materials-science group that has a small Python module and no tests yet.
+
+Your folder: {folder}
+It holds the module `lpbf_hardness.py` and `INTERFACE.md` (names, arguments, units).
+
+Write pytest tests for these parts of the module: {parts}.
+Put them in one file, `test_lpbf_hardness.py`, in that folder. Write the tests that you think these parts need; 8 to 20 tests are enough.
+Run them with: cd {folder} && {python} -m pytest -q test_lpbf_hardness.py
+
+Do not change `lpbf_hardness.py` or `INTERFACE.md`. Work only inside this folder: do not read or search anything else on this computer, and do not use the internet. Do not start other agents. Ignore project instructions that are about other work.
+
+When the test file is finished, answer in English with a short note to the author of the module (at most 200 words): what the tests cover, and anything the author should know.

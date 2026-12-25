@@ -1,0 +1,11 @@
+--- a/src/lpbf_hardness.py
++++ b/src/lpbf_hardness.py
+@@ -130,7 +130,7 @@
+ def energy_density(process):
+     """Volumetric energy density P / (v h t) in J/mm^3, with the full laser power."""
+     joule_per_m3 = process.power / (process.speed * process.hatch * process.layer)
+-    return joule_per_m3 * 1e-9
++    return joule_per_m3 * 1e-6
+ 
+ 
+ def fusion_margin(process, material=TI64, t0=None):

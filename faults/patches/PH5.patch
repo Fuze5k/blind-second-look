@@ -1,0 +1,11 @@
+--- a/src/lpbf_hardness.py
++++ b/src/lpbf_hardness.py
+@@ -109,7 +109,7 @@
+     if temperature <= t0:
+         raise ValueError("temperature must be above t0")
+     absorbed = material.absorptivity * process.power
+-    rise = temperature - t0
++    rise = temperature - process.preheat
+     return 2.0 * np.pi * material.conductivity * process.speed * rise**2 / absorbed
+ 
+ 

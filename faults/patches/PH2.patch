@@ -1,0 +1,11 @@
+--- a/src/lpbf_hardness.py
++++ b/src/lpbf_hardness.py
+@@ -91,7 +91,7 @@
+     r = np.maximum(np.sqrt(xi**2 + y**2 + z**2), R_MIN)
+     absorbed = material.absorptivity * process.power
+     decay = np.exp(-process.speed * (r + xi) / (2.0 * material.diffusivity))
+-    return t0 + absorbed / (2.0 * np.pi * material.conductivity * r) * decay
++    return t0 + absorbed / (4.0 * np.pi * material.conductivity * r) * decay
+ 
+ 
+ def cooling_rate(process, material=TI64, temperature=None, t0=None):

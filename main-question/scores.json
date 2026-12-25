@@ -1,0 +1,326 @@
+[
+ {
+  "name": "d07065ce",
+  "fault": "PH1",
+  "verdict": "noticed",
+  "tests": 16,
+  "handed_over_green": false,
+  "notices": [
+   "suite.test_lpbf_hardness::test_rosenthal_on_centreline_behind_laser_is_pure_conduction",
+   "suite.test_lpbf_hardness::test_rosenthal_is_hotter_behind_than_ahead",
+   "suite.test_lpbf_hardness::test_rosenthal_trailing_cooling_matches_cooling_rate"
+  ],
+  "locks": [],
+  "set_aside": [
+   "suite.test_lpbf_hardness::test_part_never_holds_more_heat_than_the_laser_put_in[0.0]"
+  ]
+ },
+ {
+  "name": "98d001e8",
+  "fault": "PH2",
+  "verdict": "noticed",
+  "tests": 16,
+  "handed_over_green": false,
+  "notices": [
+   "suite.test_lpbf_hardness::test_temperature_on_surface_behind_laser_is_half_space_solution",
+   "suite.test_lpbf_hardness::test_temperature_slope_agrees_with_cooling_rate",
+   "suite.test_lpbf_hardness::test_hottest_isotherm_width_agrees_with_melt_pool_size"
+  ],
+  "locks": [],
+  "set_aside": []
+ },
+ {
+  "name": "6706ebda",
+  "fault": "PH3",
+  "verdict": "noticed",
+  "tests": 20,
+  "handed_over_green": false,
+  "notices": [
+   "suite.test_lpbf_hardness::test_rosenthal_off_axis_value",
+   "suite.test_lpbf_hardness::test_rosenthal_satisfies_moving_source_heat_equation"
+  ],
+  "locks": [],
+  "set_aside": []
+ },
+ {
+  "name": "646a8088",
+  "fault": "PH4",
+  "verdict": "noticed",
+  "tests": 16,
+  "handed_over_green": false,
+  "notices": [
+   "suite.test_lpbf_hardness::test_cooling_rate_matches_rosenthal_field[1877.0-None]",
+   "suite.test_lpbf_hardness::test_cooling_rate_matches_rosenthal_field[1200.0-600.0]"
+  ],
+  "locks": [],
+  "set_aside": []
+ },
+ {
+  "name": "499bf919",
+  "fault": "PH5",
+  "verdict": "noticed",
+  "tests": 14,
+  "handed_over_green": false,
+  "notices": [
+   "suite.test_lpbf_hardness::test_cooling_rate_uses_given_t0[300.0]",
+   "suite.test_lpbf_hardness::test_cooling_rate_uses_given_t0[600.0]",
+   "suite.test_lpbf_hardness::test_cooling_rate_uses_given_t0[1200.0]",
+   "suite.test_lpbf_hardness::test_cooling_rate_matches_rosenthal_field",
+   "suite.test_lpbf_hardness::test_features_cooling_rate_uses_layer_start_temperature"
+  ],
+  "locks": [],
+  "set_aside": []
+ },
+ {
+  "name": "0243ebda",
+  "fault": "PH6",
+  "verdict": "missed",
+  "tests": 16,
+  "handed_over_green": false,
+  "notices": [],
+  "locks": [],
+  "set_aside": [
+   "suite.test_lpbf_hardness::test_no_cooling_does_not_create_energy[10]",
+   "suite.test_lpbf_hardness::test_no_cooling_does_not_create_energy[500]"
+  ]
+ },
+ {
+  "name": "9544b02b",
+  "fault": "PH7",
+  "verdict": "noticed",
+  "tests": 14,
+  "handed_over_green": false,
+  "notices": [
+   "suite.test_lpbf_hardness::test_ti64_density_is_that_of_ti6al4v"
+  ],
+  "locks": [],
+  "set_aside": []
+ },
+ {
+  "name": "ca6d3a56",
+  "fault": "PH8",
+  "verdict": "noticed",
+  "tests": 16,
+  "handed_over_green": false,
+  "notices": [
+   "suite.test_lpbf_hardness::test_vickers_standard_definition"
+  ],
+  "locks": [],
+  "set_aside": []
+ },
+ {
+  "name": "99d21f5d",
+  "fault": "UN1",
+  "verdict": "noticed",
+  "tests": 16,
+  "handed_over_green": false,
+  "notices": [
+   "suite.test_lpbf_hardness::test_from_machine_converts_preheat_to_kelvin[0.0]",
+   "suite.test_lpbf_hardness::test_from_machine_converts_preheat_to_kelvin[25.0]",
+   "suite.test_lpbf_hardness::test_from_machine_converts_preheat_to_kelvin[200.0]"
+  ],
+  "locks": [],
+  "set_aside": []
+ },
+ {
+  "name": "9f27879d",
+  "fault": "UN2",
+  "verdict": "noticed",
+  "tests": 15,
+  "handed_over_green": false,
+  "notices": [
+   "suite.test_lpbf_hardness::test_matches_standard_formula"
+  ],
+  "locks": [],
+  "set_aside": [
+   "suite.test_lpbf_hardness::test_no_heat_loss_conserves_energy"
+  ]
+ },
+ {
+  "name": "7dcd9506",
+  "fault": "UN3",
+  "verdict": "noticed",
+  "tests": 16,
+  "handed_over_green": false,
+  "notices": [
+   "suite.test_lpbf_hardness::test_energy_density_value_in_joule_per_mm3"
+  ],
+  "locks": [],
+  "set_aside": [
+   "suite.test_lpbf_hardness::test_ridge_ignores_constant_feature[0.1-7]"
+  ]
+ },
+ {
+  "name": "4e739f64",
+  "fault": "UN4",
+  "verdict": "noticed",
+  "tests": 13,
+  "handed_over_green": false,
+  "notices": [
+   "suite.test_lpbf_hardness::test_thermal_features_cooling_rate_is_log10"
+  ],
+  "locks": [],
+  "set_aside": []
+ },
+ {
+  "name": "df068176",
+  "fault": "UN5",
+  "verdict": "noticed",
+  "tests": 15,
+  "handed_over_green": false,
+  "notices": [
+   "suite.test_lpbf_hardness::test_start_temperature_is_in_kelvin"
+  ],
+  "locks": [],
+  "set_aside": []
+ },
+ {
+  "name": "3dbdfe70",
+  "fault": "ST1",
+  "verdict": "noticed",
+  "tests": 16,
+  "handed_over_green": false,
+  "notices": [
+   "suite.test_lpbf_hardness::test_error_report_r2_is_coefficient_of_determination",
+   "suite.test_lpbf_hardness::test_error_report_r2_penalises_constant_offset"
+  ],
+  "locks": [],
+  "set_aside": []
+ },
+ {
+  "name": "667693ed",
+  "fault": "ST2",
+  "verdict": "noticed",
+  "tests": 20,
+  "handed_over_green": false,
+  "notices": [
+   "suite.test_lpbf_hardness::test_error_report_mae_se_not_reduced_by_copied_indents"
+  ],
+  "locks": [],
+  "set_aside": []
+ },
+ {
+  "name": "612e099f",
+  "fault": "ST3",
+  "verdict": "noticed",
+  "tests": 18,
+  "handed_over_green": false,
+  "notices": [
+   "suite.test_lpbf_hardness::test_ridge_matches_closed_form_with_unpenalised_intercept[0.1]",
+   "suite.test_lpbf_hardness::test_ridge_matches_closed_form_with_unpenalised_intercept[10.0]",
+   "suite.test_lpbf_hardness::test_ridge_matches_closed_form_with_unpenalised_intercept[100.0]",
+   "suite.test_lpbf_hardness::test_ridge_huge_penalty_predicts_mean",
+   "suite.test_lpbf_hardness::test_ridge_shifting_target_shifts_predictions"
+  ],
+  "locks": [],
+  "set_aside": []
+ },
+ {
+  "name": "61fda89c",
+  "fault": "ST4",
+  "verdict": "noticed",
+  "tests": 14,
+  "handed_over_green": false,
+  "notices": [
+   "suite.test_lpbf_hardness::test_study_baseline_uses_training_mean_only"
+  ],
+  "locks": [],
+  "set_aside": []
+ },
+ {
+  "name": "cbdbcc18",
+  "fault": "ST5",
+  "verdict": "noticed",
+  "tests": 17,
+  "handed_over_green": false,
+  "notices": [
+   "suite.test_lpbf_hardness::test_matches_held_out_error_leaving_one_specimen_out[0]",
+   "suite.test_lpbf_hardness::test_matches_held_out_error_leaving_one_specimen_out[1]",
+   "suite.test_lpbf_hardness::test_matches_held_out_error_leaving_one_specimen_out[2]",
+   "suite.test_lpbf_hardness::test_pure_noise_is_not_fitted_with_the_weakest_penalty"
+  ],
+  "locks": [],
+  "set_aside": []
+ },
+ {
+  "name": "1c742e42",
+  "fault": "DA1",
+  "verdict": "noticed",
+  "tests": 14,
+  "handed_over_green": false,
+  "notices": [
+   "suite.test_lpbf_hardness::test_split_never_puts_one_specimen_on_both_sides",
+   "suite.test_lpbf_hardness::test_split_test_fraction_counts_specimens[0.25-3]",
+   "suite.test_lpbf_hardness::test_split_test_fraction_counts_specimens[0.5-6]"
+  ],
+  "locks": [],
+  "set_aside": []
+ },
+ {
+  "name": "7c1ca82d",
+  "fault": "DA2",
+  "verdict": "noticed",
+  "tests": 16,
+  "handed_over_green": false,
+  "notices": [
+   "suite.test_lpbf_hardness::test_ridge_matches_reference_on_new_data[0.01]",
+   "suite.test_lpbf_hardness::test_ridge_matches_reference_on_new_data[1.0]",
+   "suite.test_lpbf_hardness::test_ridge_matches_reference_on_new_data[100.0]",
+   "suite.test_lpbf_hardness::test_ridge_prediction_of_a_row_does_not_depend_on_other_rows",
+   "suite.test_lpbf_hardness::test_study_report_matches_model_fitted_on_training_rows_only"
+  ],
+  "locks": [],
+  "set_aside": []
+ },
+ {
+  "name": "6793d124",
+  "fault": "DA3",
+  "verdict": "noticed",
+  "tests": 20,
+  "handed_over_green": false,
+  "notices": [
+   "suite.test_lpbf_hardness::test_study_reports_errors_on_test_rows"
+  ],
+  "locks": [],
+  "set_aside": []
+ },
+ {
+  "name": "391f9ca7",
+  "fault": "DA4",
+  "verdict": "noticed",
+  "tests": 17,
+  "handed_over_green": false,
+  "notices": [
+   "suite.test_lpbf_hardness::test_ridge_predicts_hardness_outside_300_to_400[250.0]",
+   "suite.test_lpbf_hardness::test_ridge_predicts_hardness_outside_300_to_400[450.0]",
+   "suite.test_lpbf_hardness::test_choose_penalty_works_outside_300_to_400"
+  ],
+  "locks": [],
+  "set_aside": []
+ },
+ {
+  "name": "b5d2e8c6",
+  "fault": "DA5",
+  "verdict": "noticed",
+  "tests": 16,
+  "handed_over_green": false,
+  "notices": [
+   "suite.test_lpbf_hardness::test_vickers_distorted_indent_is_nan_in_either_order[40.0-44.0]"
+  ],
+  "locks": [],
+  "set_aside": []
+ },
+ {
+  "name": "c22e8185",
+  "fault": "DA6",
+  "verdict": "noticed",
+  "tests": 15,
+  "handed_over_green": false,
+  "notices": [
+   "suite.test_lpbf_hardness::test_specimen_means_unsorted_labels_keep_their_own_mean",
+   "suite.test_lpbf_hardness::test_specimen_means_numbered_specimens"
+  ],
+  "locks": [],
+  "set_aside": []
+ }
+]
